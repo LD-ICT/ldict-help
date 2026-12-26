@@ -1,7 +1,7 @@
 name: LD ICT Help release
 
 # Builds LD ICT Help for Windows, macOS and Linux with RustDesk's own build workflow and puts the files on a GitHub
-# release of this repository. Start it by pushing a tag like ldict-1.5.3-1 (RustDesk's version, then our build
+# release of this repository. Start it by pushing a tag like ldict-1.5.5-3 (RustDesk's version, then our build
 # number), or run it by hand (Actions, "Run workflow") with that tag: it then creates the tag on the chosen branch. The website (LD-ICT/ld-ict-website, .github/workflows/hulp-release.yml) copies the release to
 # kluis.ldict.nl/hulp/, behind the links at www.ldict.nl/api/hulp/download/<platform>.
 #
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, like ldict-1.5.3-1"
+        description: "Release tag, like ldict-1.5.5-3"
         required: true
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           if ! printf '%s' "$TAG" | grep -Eq '^ldict-[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$'; then
-            echo "::error::The tag must look like ldict-1.5.3-1."
+            echo "::error::The tag must look like ldict-1.5.5-3."
             exit 1
           fi
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then

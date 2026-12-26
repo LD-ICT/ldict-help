@@ -6,7 +6,7 @@ plan is `PLAN-HULP-OP-AFSTAND.md` in LD ICT's website repository.
 
 ## What is different from RustDesk
 
-Kept as small as possible, so a new RustDesk release is an easy rebase.
+Kept as small as possible, so a new RustDesk release is an easy merge.
 
 - `src/ldict.rs`: the technical name `LDICT-Help` (paths, the `ldict-help://` links, the Windows service) and the name
   people see: "LD ICT Hulp" on a Dutch computer, "LD ICT Help" otherwise, the fixed server `hulp.ldict.nl` with its public key, and the settings a
@@ -28,7 +28,7 @@ Kept as small as possible, so a new RustDesk release is an easy rebase.
 - `ldict/icons/` and `ldict/brand.sh`: the LD ICT icons, copied over RustDesk's.
 - `ldict/key.pub`: the public key of the server, and `ldict/token.pub`: LD ICT's public key for connection tokens
   (copy both from `/admin/servers/hulp` in the admin).
-- `.github/workflows/ldict-release.yml`: a release build on a tag like `ldict-1.5.3-2`, or started by hand with that
+- `.github/workflows/ldict-release.yml`: a release build on a tag like `ldict-1.5.5-3`, or started by hand with that
   tag. The number after the last dash must match `BUILD` in `src/ldict.rs`.
 
 Known: the Linux package is still called `rustdesk` and installs to RustDesk's paths, so it replaces a normal RustDesk
@@ -38,12 +38,15 @@ Linux.
 ## Updating to a new RustDesk release
 
 ```sh
-git fetch upstream --tags
-git rebase <new RustDesk tag> ldict    # conflicts, if any, are in the hooks above
+git fetch https://github.com/rustdesk/rustdesk refs/tags/<version>
+git merge --no-ff FETCH_HEAD          # conflicts, if any, are in the hooks above and the icons
 ./ldict/brand.sh                      # icons again, in case RustDesk changed theirs
-git push --force-with-lease origin ldict
-git tag ldict-<version>-1 && git push origin ldict-<version>-1
 ```
+
+Then raise `BUILD` in `src/ldict.rs`, take any new `schedule:` out of RustDesk's workflows (they are for RustDesk's own
+builds) and open a pull request. Merge it with "Create a merge commit", never squash or rebase: otherwise git no longer
+knows which RustDesk version this is and the next update conflicts everywhere. After the merge, start "LD ICT Help
+release" with the tag `ldict-<RustDesk version>-<BUILD>`.
 
 ## License
 
