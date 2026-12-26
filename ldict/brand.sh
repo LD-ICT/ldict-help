@@ -1,5 +1,5 @@
 #!/bin/sh
-# Puts LD ICT's icons over RustDesk's. Run from the repository root after a rebase onto a new RustDesk release, and
+# Puts LD ICT's icons over RustDesk's. Run from the repository root after a merge of a new RustDesk release, and
 # commit the result. The sources in ldict/icons/ are made from ldict/icon.svg (the LD ICT logo, 1024 px PNG, a
 # multi-size .ico and a macOS .icns).
 set -eu

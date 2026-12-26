@@ -1,9 +1,7 @@
 name: Flutter Nightly Build
 
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
+  # LD ICT: no schedule here, only by hand (ldict/README.md).
   workflow_dispatch:
 
 jobs:
