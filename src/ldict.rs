@@ -14,7 +14,7 @@ pub use report::{
 
 /// Our build number on top of RustDesk's version: the release tag is ldict-<RustDesk version>-<BUILD>. The release
 /// workflow refuses a tag whose number doesn't match. Raise it for every release.
-pub const BUILD: u32 = 2;
+pub const BUILD: u32 = 3;
 
 /// The technical name of the program, the same in every language. No spaces: RustDesk also uses it for its URI scheme (ldict-help://), paths and the
 /// Windows service. The macOS bundle id (config::ORG) stays RustDesk's: it must match the app's Info.plist.
